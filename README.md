@@ -21,7 +21,7 @@ Work is on `professional-redesign` for local review. Do not push or merge to `ma
 - `css/style.css`: shared white, charcoal, and crimson design, responsive layouts, keyboard focus styles, and print styles.
 - `img/favicon.svg`: local initials favicon.
 - `js/site.js`: responsive navigation and opening directly linked project archives. Core content and expandable archives also work without JavaScript.
-- `document/Subhash-Chandra-Resume.pdf`: copy of the pre-existing `document/Resume Subhash Chandra.pdf`, provided at the requested download URL. Its contents have not been rewritten and may predate the updated academic information on the website.
+- `document/Subhash-Chandra-Resume.pdf`: updated résumé supplied as “Subhash Chandra Resume Ford.pdf” on September 13, 2026. Older résumé/CV PDFs were removed; current and historical page links use the replacement.
 - `document/`, `img/`, and older CSS/vendor assets are retained.
 
 ## Content maintenance
@@ -40,10 +40,12 @@ The public page uses a contact form instead of displaying the receiving email ad
 
 Until an endpoint is configured, Send is disabled and visitors are directed to LinkedIn. The form requires JavaScript, uses native field validation, prevents duplicate in-flight submissions, and retains the message on errors. Success means the service accepted the submission; inbox delivery must be verified after configuration. Form submissions are processed by Formspree, as disclosed alongside the enabled form. Confirm spam protection and the receiving address in the provider dashboard before publishing.
 
-The existing downloadable résumé and CV PDFs still contain email addresses. Removing an address from HTML does not redact those documents or previously published Git history.
+Downloaded résumé content is independent of the contact form and may include contact details. Removing an address from HTML does not redact those documents or previously published Git history.
 
 ## Visual and editorial updates
 
 The palette uses Oklahoma Crimson (`#841617`), white, and neutral grays, informed by OU’s digital color guidelines: https://www.ou.edu/brand/creative-platform/design-system/colors. The subtle paper texture and layered edges remain; this personal portfolio does not claim to be an official OU site. The About and Research Interests cards use equal-width columns on desktop and stack on smaller screens.
 
-The main page has been edited for clarity and consistent professional phrasing, retaining all 16 earlier project entries, links, roles, education, and mentors. The historical $200 million ACAVS figure remains explicitly attributed to the earlier portfolio; it has not been independently verified. The original portfolio remains available for historical reference.
+The main page has been edited for clarity and consistent professional phrasing, retaining all 16 earlier project entries, links, roles, education, and mentors. The unverified historical $200 million ACAVS figure remains in the archive website only. It is omitted from the current biography pending confirmation. The inherited mismatched supervisor email was removed; the supervisor’s institutional profile link is retained. The original portfolio remains available for historical reference.
+
+The historical portfolio’s résumé/CV links now lead to the current résumé; its other content is retained.

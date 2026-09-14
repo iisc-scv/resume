@@ -57,7 +57,7 @@ if (contactForm) {
   const status = document.querySelector('#contact-status');
   if (ready) {
     submitButton.disabled = false;
-    status.textContent = 'Your details will be used to respond to your inquiry. Messages are processed by Formspree.';
+    status.textContent = 'Your contact details will be used to respond to your inquiry. This form is processed by Formspree.';
   }
   let sending = false;
   contactForm.addEventListener('submit', async event => {

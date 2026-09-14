@@ -590,3 +590,79 @@ main {
   .hero .name-3d::after { display: none; }
 }
 /* END 3D name preview */
+
+/* Local preview: floating mechanical sketches, behind every content layer. */
+main { position: relative; isolation: isolate; }
+.mechanical-background { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; user-select: none; }
+.mechanical-background[hidden] { display: none; }
+.mechanical-piece { position: absolute; top: 0; left: 0; will-change: transform; opacity: .19; }
+.mechanical-piece svg { display: block; width: 100%; height: 100%; stroke: #76491f; stroke-width: 1.5; fill: #b58c4220; stroke-linecap: round; stroke-linejoin: round; }
+.motion-toggle { align-self: center; flex-shrink: 0; padding: 7px 11px; border: 1px solid #96784e80; border-radius: 5px; background: #fff4dc; color: #5d3520; font-size: 12px; cursor: pointer; }
+.motion-toggle:disabled { cursor: default; }
+@media (max-width: 650px) { .mechanical-piece { opacity: .15; } .motion-toggle { align-self: flex-start; } }
+@media (prefers-reduced-motion: reduce), print { .mechanical-background, .motion-toggle { display: none; } }
+
+/* Align prose to both margins; keep its final line naturally aligned. */
+main p {
+  text-align: justify;
+  text-align-last: start;
+  hyphens: auto;
+}
+/* Lists and compact metadata are not prose paragraphs. */
+main li p,
+main p.eyebrow,
+main p.position,
+main p.hero-advisor,
+main p.date,
+main p.institution,
+main p.contact-identity,
+main p.contact-name,
+main p.form-status,
+main .advisor p,
+main .education-entry p,
+main #education .record p,
+main .contact-form-heading p {
+  text-align: start;
+  hyphens: manual;
+}
+
+/* Local preview: parchment-framed document and video reader. */
+.media-preview {
+  width: min(1080px, calc(100vw - 48px));
+  height: min(900px, 90dvh);
+  max-width: none; max-height: 94dvh;
+  padding: 0; margin: auto;
+  color: var(--ink); background: #f5e6c8;
+  border: 1px solid #b2915f; border-top: 4px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 24px 90px #24180e66, 0 0 0 5px #f3dfb725;
+}
+.media-preview[open] { display: flex; flex-direction: column; }
+.media-preview::backdrop { background: #24190f9c; backdrop-filter: blur(5px); }
+.preview-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 26px 16px; background: linear-gradient(#fff4dfcf,#fff4dfcf),url('../img/parchment-paper.webp') center/cover; }
+.preview-header > div { min-width: 0; }
+.preview-kind { font-size: 10px; font-weight: 650; letter-spacing: 2px; color: var(--accent); margin: 0 0 5px; }
+.preview-header h2 { font-size: clamp(19px,2.2vw,28px); letter-spacing: -.4px; overflow-wrap: anywhere; }
+.preview-close { flex-shrink: 0; width: 42px; height: 42px; border: 1px solid #cbb48d; border-radius: 50%; font-size: 28px; line-height: 1; color: var(--accent); background: #fff8eb; cursor: pointer; }
+.preview-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 26px; border-block: 1px solid #d6c3a2; }
+.preview-toolbar a, .preview-toolbar button { display: inline-flex; align-items: center; min-height: 38px; padding: 6px 12px; border: 1px solid #cbb48d; border-radius: 5px; background: #fff8eb; color: #5d3520; text-decoration: none; font: 13px/1.5 system-ui,sans-serif; cursor: pointer; }
+.preview-toolbar .preview-download { background: var(--accent); border-color: var(--accent); color: white; }
+.preview-toolbar [hidden] { display: none; }
+.preview-toolbar .preview-source { margin-left: auto; }
+.preview-content { flex: 1; min-height: 0; background: #dedbd5; overflow: auto; }
+.preview-content iframe { display: block; width: 100%; height: 100%; border: 0; }
+.media-preview[data-media="video"] .preview-content { background: #151515; }
+.preview-footer { padding: 10px 26px; border-top: 1px solid #d6c3a2; }
+.preview-footer p { margin: 0; font-size: 12px; line-height: 1.6; color: #615442; }
+.preview-status:not(:empty) { margin-top: 6px; }
+.preview-unavailable { padding: 30px; }
+.media-preview:fullscreen { width: 100vw; height: 100dvh; max-height: none; border-radius: 0; }
+@media (max-width:650px) {
+  .media-preview { width: calc(100vw - 20px); height: 92dvh; }
+  .preview-header { padding: 15px; gap: 12px; }
+  .preview-toolbar { padding: 10px 15px; gap: 8px; }
+  .preview-toolbar a,.preview-toolbar button { font-size: 12px; }
+  .preview-toolbar .preview-source { margin-left: 0; }
+  .preview-footer { padding: 10px 15px; }
+}
+@media print { .media-preview { display: none !important; } }
