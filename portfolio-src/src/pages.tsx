@@ -5,7 +5,7 @@ import { href, nav, useReducedMotion, useVisible } from './lib'
 import { EditOnly, Figure, LinkList, Narrative, Reveal, StatusBadge, VideoFacade, useEdit, useLightbox } from './ui'
 import { CountUp, Marquee, Motif, Slideshow } from './motion'
 import { Calibration, Coefficients, ControllerMatrix, EarlyWarning, FrontEndReplay, IntervalChart, RocExplorer } from './charts'
-import { Gantry, GuardConsole, Heritage, SignalHero } from './exhibits'
+import { Gantry, GuardConsole, Heritage, RobotSandbox, SignalHero } from './exhibits'
 import SmokeLab from './smoke'
 import Constellation from './constellation'
 import Story from './story'
@@ -98,6 +98,18 @@ export function Home() {
         ].map(([v, l], i) => (
           <Reveal key={l} delay={i * 80} className="figure"><strong><CountUp value={v} /></strong><span>{l}</span></Reveal>
         ))}
+      </section>
+
+      <section className="lab-band sandbox-sec">
+        <div className="wrap">
+          <div className="sandbox-head">
+            <p className="kicker light">Play with the idea · 60 seconds</p>
+            <h2 className="sec">Drive the robot. Watch its vision fail.</h2>
+            <p className="dim sandbox-lede">Shaking blurs the camera, blur erases the features visual SLAM depends on, and the map falls apart. Drive the course yourself, then hand the wheel to an adaptive controller that senses the shaking and changes how the robot moves and sees.</p>
+          </div>
+          <RobotSandbox />
+          <p className="sandbox-more"><a href={href('work', 'adaptive-slam')}>See the real experiment and its measured data →</a></p>
+        </div>
       </section>
 
       <section className="question wrap">
@@ -409,6 +421,7 @@ export function ProjectPage({ id }: { id: string }) {
         <section className="lab-band exhibit">
           <div className="wrap">
             <h2 className="sec">Lab bench: interrogate the data</h2>
+            <div className="sandbox-intro"><h3>First, build an intuition</h3><p className="dim">A playable toy version of the problem. Then compare it with what the real robot recorded.</p><RobotSandbox /></div>
             <div className="ex-grid">
               <div className="ex-wide"><h3>Replay a real run</h3><p className="dim">Disturbance, image blur and SLAM inliers, as the robot recorded them.</p><FrontEndReplay /></div>
               <div><h3>Which controller kept SLAM producing poses?</h3><p className="dim">Five controller modes × four environments.</p><ControllerMatrix /></div>
@@ -449,13 +462,45 @@ export function ProjectPage({ id }: { id: string }) {
 }
 function HeadClip({ clip }: { clip: NonNullable<Project['clip']> }) {
   const v = useRef<HTMLVideoElement>(null)
+  const fig = useRef<HTMLElement>(null)
   const visible = useVisible(v, 0.3)
   const reduced = useReducedMotion()
-  useEffect(() => { const el = v.current; if (!el) return; if (visible && !reduced) el.play().catch(() => {}); else el.pause() }, [visible, reduced])
+  const [playing, setPlaying] = useState(false)
+  const [user, setUser] = useState(false) // once the visitor takes control, stop auto play/pause
+  const [t, setT] = useState(0)
+  const [dur, setDur] = useState(0)
+  const [rate, setRate] = useState(1)
+  const [muted, setMuted] = useState(true)
+  useEffect(() => { const el = v.current; if (!el || user) return; if (visible && !reduced) el.play().catch(() => {}); else el.pause() }, [visible, reduced, user])
+  const el = () => v.current!
+  const toggle = () => { setUser(true); const x = el(); if (x.paused) x.play().catch(() => {}); else x.pause() }
+  const seek = (f: number) => { setUser(true); const x = el(); if (x.duration) x.currentTime = f * x.duration }
+  const cycleRate = () => { const r = rate === 1 ? 0.5 : rate === 0.5 ? 2 : 1; el().playbackRate = r; setRate(r) }
+  const sound = () => { setUser(true); const x = el(); x.muted = !x.muted; setMuted(x.muted); if (!x.muted && x.paused) x.play().catch(() => {}) }
+  const full = () => { const f = fig.current as HTMLElement & { webkitRequestFullscreen?: () => void }; if (document.fullscreenElement) document.exitFullscreen(); else (f.requestFullscreen?.() ?? f.webkitRequestFullscreen?.()) }
+  const mmss = (x: number) => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === ' ' || e.key === 'k') { e.preventDefault(); toggle() }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); seek(Math.min(1, (el().currentTime + 3) / (el().duration || 1))) }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); seek(Math.max(0, (el().currentTime - 3) / (el().duration || 1))) }
+    else if (e.key === 'f') full()
+    else if (e.key === 'm') sound()
+  }
   return (
-    <figure className="head-clip">
-      <video ref={v} src={clip.src} poster={clip.poster} muted loop playsInline preload="metadata" controls={reduced} aria-label={clip.caption} />
+    <figure className={`head-clip player ${playing ? 'is-playing' : ''}`} ref={fig} tabIndex={0} onKeyDown={onKey} aria-label={`Video player: ${clip.caption}. Space to play or pause, arrow keys to skip, F for full screen.`}>
+      <video ref={v} src={clip.src} poster={clip.poster} muted={muted} loop playsInline preload="metadata" aria-label={clip.caption}
+        onClick={toggle} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
+        onTimeUpdate={(e) => setT(e.currentTarget.currentTime)} onLoadedMetadata={(e) => setDur(e.currentTarget.duration)} />
+      {!playing && <button className="player-big" onClick={toggle} aria-label="Play video"><span aria-hidden="true">▶</span></button>}
       <figcaption>{clip.caption}</figcaption>
+      <div className="player-bar">
+        <button onClick={toggle} aria-label={playing ? 'Pause' : 'Play'}>{playing ? '❚❚' : '▶'}</button>
+        <input type="range" min={0} max={1000} value={dur ? Math.round((t / dur) * 1000) : 0} onChange={(e) => seek(+e.target.value / 1000)} aria-label="Seek" style={{ ['--p' as string]: `${dur ? (t / dur) * 100 : 0}%` }} />
+        <span className="mono player-time">{mmss(t)} / {mmss(dur)}</span>
+        <button className="mono" onClick={cycleRate} aria-label={`Playback speed ${rate}×`}>{rate}×</button>
+        <button onClick={sound} aria-label={muted ? 'Unmute' : 'Mute'}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />{muted ? <path d="M17 9l5 6M22 9l-5 6" /> : <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />}</svg></button>
+        <button onClick={full} aria-label="Full screen"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg></button>
+      </div>
     </figure>
   )
 }

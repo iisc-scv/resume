@@ -115,3 +115,28 @@
   .nav-mit { padding: 7px 12px; }
   .navigation .menu-toggle { font-size: 13px; padding: 6px 9px; }
 }
+
+/* ---- "Drive my robot" callout ---- */
+.play-callout { display: grid; grid-template-columns: 170px 1fr auto; gap: 28px; align-items: center; margin-block: 34px 8px; padding: 24px 30px; border-radius: 16px; background: linear-gradient(120deg, #1d2532, #161c27 60%, #2a1d22); color: #ece8df; box-shadow: 0 24px 50px -28px #1d253299, inset 0 1px 0 #ffffff10; position: relative; overflow: hidden; transform-style: preserve-3d }
+.play-callout::before { content: ''; position: absolute; inset: 0; background: radial-gradient(400px circle at var(--mx, 20%) var(--my, 30%), #7fd1a022, transparent 60%); pointer-events: none }
+.play-callout .eyebrow { color: #7fd1a0; margin: 0 0 6px }
+.play-callout h2 { color: #fdfaf3; font-size: clamp(22px, 2.6vw, 30px); margin: 0 0 8px }
+.play-callout p:not(.eyebrow) { color: #c6cbd3; margin: 0; font-size: 15.5px; line-height: 1.6; max-width: 62ch }
+.play-go { display: inline-flex; gap: 10px; align-items: center; white-space: nowrap; padding: 13px 22px; border-radius: 999px; background: #7fd1a0; color: #0f1d15; font-weight: 650; text-decoration: none; transition: transform .2s, box-shadow .2s, background .2s }
+.play-go:hover { color: #0f1d15; background: #a6e6bf; transform: translateY(-2px); box-shadow: 0 10px 24px -8px #7fd1a088 }
+.play-go span { transition: transform .2s }
+.play-go:hover span { transform: translateX(3px) }
+.play-art svg { width: 100%; height: auto; overflow: visible }
+.pc-floor { fill: none; stroke: #ffffff40; stroke-width: 2; stroke-dasharray: 4 5 }
+.pc-cone { fill: #7fd1a033; stroke: #7fd1a0; stroke-width: 1.2; animation: pcCone 3.2s ease-in-out infinite }
+.pc-bot { transform: translate(70px, 86px); animation: pcDrive 3.2s ease-in-out infinite }
+@keyframes pcDrive { 0%, 100% { transform: translate(60px, 86px) rotate(0) } 25% { transform: translate(85px, 82px) rotate(-4deg) } 50% { transform: translate(105px, 80px) rotate(5deg) } 75% { transform: translate(125px, 82px) rotate(-3deg) } }
+@keyframes pcCone { 0%, 30%, 100% { fill: #7fd1a033; stroke: #7fd1a0 } 50%, 65% { fill: #ff7a6633; stroke: #ff7a66 } }
+@media (max-width: 800px) { .play-callout { grid-template-columns: 1fr; gap: 16px; padding: 22px } .play-art { width: 150px } .play-go { justify-self: start } }
+@media (prefers-reduced-motion: reduce) { .pc-bot, .pc-cone { animation: none } }
+@media print { .play-callout { display: none } }
+
+/* ---- 3D tilt on cards ---- */
+.tilt { transform-style: preserve-3d; will-change: transform }
+.tilt.tilting { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px) !important; transition: transform .1s linear, box-shadow .3s !important; box-shadow: 0 26px 46px -26px #3a2a1a55 }
+.play-callout p { text-align: left; hyphens: manual }

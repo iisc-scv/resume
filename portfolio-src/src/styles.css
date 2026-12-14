@@ -999,3 +999,107 @@ h1 { font-weight: 600 }
 .reveal { transition: opacity .9s cubic-bezier(.16,.84,.3,1), transform .9s cubic-bezier(.16,.84,.3,1) }
 .card a, .btn, .ghost, .chips button { transition-timing-function: cubic-bezier(.16,.84,.3,1) }
 .lab-band .bench:not(.dark) .autopill { color: var(--green-2) } .lab-band .bench:not(.dark) .autopill:hover { background: var(--paper-2) }
+
+/* ============================================================
+   Robot sandbox (slamsim3d.tsx)
+   ============================================================ */
+.sandbox-sec { position: relative; overflow: hidden }
+.sandbox-sec::before { content: ''; position: absolute; inset: -40% -10% auto; height: 80%; background: radial-gradient(ellipse at 50% 0%, rgba(127,209,160,.10), transparent 60%); pointer-events: none }
+.sandbox-head { max-width: 760px; margin-bottom: 26px }
+.sandbox-head h2 { color: var(--lab-ink) }
+.kicker.light { color: var(--green-l) }
+.sandbox-lede { font-size: 18px }
+.sandbox-more { margin: 18px 0 0; font-size: 16px }
+.sandbox-more a { color: var(--green-l) }
+.sandbox-intro { margin: 0 0 40px }
+.sim-loading { height: clamp(420px, 56vw, 640px); border-radius: var(--r); background: var(--lab-2); color: var(--lab-dim); display: grid; place-items: center }
+
+.sim { --ok: #7fd1a0; --deg: #f1c66b; --bad: #ff7a66; color: var(--lab-ink) }
+.sim-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px }
+.sim-bar-r { margin-left: auto; display: flex; gap: 10px; align-items: center }
+.sim .seg.dark button { font-size: 14px; padding: 6px 13px }
+.sim-stage { position: relative; border-radius: var(--r); overflow: hidden; background: #1a212d; border: 1px solid #2b3442; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.04) }
+.sim-main { display: block; width: 100%; height: clamp(360px, 46vw, 560px); touch-action: none; cursor: grab }
+.sim-main:active { cursor: grabbing }
+.sim-status { position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px; background: rgba(15,20,28,.78); backdrop-filter: blur(6px); font: 600 14px var(--sans); letter-spacing: .02em; border: 1px solid currentColor; transition: color .3s }
+.sim-status i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor }
+.sim-status em { font-style: normal; font-weight: 400; opacity: .8 }
+.sim-status.tracking { color: var(--ok) } .sim-status.degraded { color: var(--deg) } .sim-status.lost { color: var(--bad) }
+.sim-status.lost i { animation: blink .8s infinite }
+.sim-eye { position: absolute; right: 14px; bottom: 14px; margin: 0; width: clamp(170px, 30%, 330px); border-radius: 10px; overflow: hidden; background: #000; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 16px 40px rgba(0,0,0,.5); transform: perspective(900px) rotateY(-6deg); transform-origin: right center }
+.sim-eye-frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden }
+.sim-eye-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: filter .25s }
+.sim-eye .sim-dots { transition: none }
+.sim-eye figcaption { font-size: 11.5px; padding: 6px 10px; background: rgba(15,20,28,.92); color: var(--lab-dim) }
+.sim-eye .ok { color: var(--ok) } .sim-eye .bad { color: var(--bad) }
+.sim-hint { position: absolute; left: 14px; bottom: 12px; font-size: 11.5px; color: var(--lab-dim); opacity: .8 }
+
+.sim-panel { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 14px; margin-top: 14px }
+.sim-panel > div { background: var(--lab-2); border: 1px solid #2b3442; border-radius: var(--r); padding: 16px 18px }
+.sim-h { font: 600 12.5px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--green-l); margin: 0 0 12px }
+.sim-knobs label { display: block; margin-bottom: 10px }
+.sim-knobs label span { display: flex; justify-content: space-between; font-size: 15px }
+.sim-knobs label b { font-weight: 500; color: var(--lab-ink) }
+.sim-knobs input[type=range] { width: 100%; accent-color: var(--green-l) }
+.sim-knobs label.auto input { accent-color: var(--ok); opacity: .85 }
+.sim-knobs label.auto span::after { content: 'auto'; font: 10.5px var(--mono); color: var(--ok); border: 1px solid var(--ok); border-radius: 999px; padding: 0 6px; margin-left: 8px; align-self: center; order: 1 }
+.meter { display: grid; grid-template-columns: 112px 1fr 86px; align-items: center; gap: 10px; font-size: 14.5px; margin-bottom: 11px; position: relative }
+.meter::after { content: ''; grid-column: 2; grid-row: 1; height: 8px; border-radius: 99px; background: rgba(255,255,255,.07) }
+.meter i { grid-column: 2; grid-row: 1; height: 8px; border-radius: 99px; z-index: 1; transition: width .18s linear; box-shadow: 0 0 12px currentColor }
+.meter b { font-weight: 500; text-align: right; font-size: 13px }
+.m-red { background: var(--bad); color: rgba(255,122,102,.5) } .m-ochre { background: var(--deg); color: rgba(241,198,107,.4) }
+.m-sky { background: #8cc3ea; color: rgba(140,195,234,.4) } .m-green { background: var(--ok); color: rgba(127,209,160,.45) }
+.sim-go { background: var(--ok); border-color: var(--ok); color: #0f1d15; font-weight: 600 }
+.sim-go:hover { background: #a6e6bf; border-color: #a6e6bf; color: #0f1d15 }
+.trial-run .mono { font-size: 13px; color: var(--lab-dim) }
+.trial-prog { height: 8px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; margin-bottom: 8px }
+.trial-prog i { display: block; height: 100%; background: linear-gradient(90deg, var(--ok), #a6e6bf); transition: width .15s linear }
+.trial-tab { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 12px }
+.trial-tab th { text-align: left; font: 500 11px var(--mono); text-transform: uppercase; color: var(--lab-dim); padding: 4px 6px 6px 0; border-bottom: 1px solid #2b3442 }
+.trial-tab td { padding: 6px 6px 6px 0; border-bottom: 1px solid #232c3a; text-transform: capitalize }
+.trial-tab tr:first-child td { animation: pop .4s ease }
+.tbar { display: inline-block; width: 46px; height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); margin-right: 6px; vertical-align: middle; overflow: hidden }
+.tbar i { display: block; height: 100%; background: var(--ok) }
+.sim .note { color: var(--lab-dim); font-size: 13.5px; margin-top: 14px; line-height: 1.5 }
+.sim .small { font-size: 14px }
+@keyframes pop { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+@media (max-width: 980px) {
+  .sim-panel { grid-template-columns: 1fr 1fr }
+  .sim-trial { grid-column: 1 / -1 }
+}
+@media (max-width: 640px) {
+  .sim-panel { grid-template-columns: 1fr }
+  .sim-bar-r { margin-left: 0 }
+  .sim-eye { width: 46%; right: 8px; bottom: 8px; transform: none }
+  .sim-hint { display: none }
+  .meter { grid-template-columns: 100px 1fr 64px }
+}
+@media (prefers-reduced-motion: reduce) { .sim-status.lost i { animation: none } }
+
+/* ---- clip player (project header) ---- */
+.head-clip.player { outline: none }
+.head-clip.player:focus-visible { box-shadow: 0 0 0 3px var(--green), 0 30px 60px -36px rgba(20,22,19,.6) }
+.head-clip.player video { cursor: pointer }
+.head-clip.player figcaption { bottom: 46px; transition: opacity .3s }
+.player-big { position: absolute; left: 50%; top: 50%; translate: -50% -60%; width: 78px; height: 78px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.7); background: rgba(15,20,28,.55); backdrop-filter: blur(6px); color: #fff; font-size: 26px; display: grid; place-items: center; transition: transform .2s, background .2s }
+.player-big span { translate: 3px 0 }
+.player-big:hover { transform: scale(1.08); background: var(--green) }
+.player-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: linear-gradient(transparent, rgba(8,10,12,.85) 40%); color: #fff; opacity: 1; transition: opacity .3s }
+.head-clip.is-playing:not(:hover):not(:focus-within) .player-bar { opacity: 0 }
+.head-clip.is-playing:not(:hover):not(:focus-within) figcaption { opacity: 0 }
+.player-bar button { background: transparent; border: 0; color: #fff; min-width: 34px; height: 32px; border-radius: 8px; font-size: 14px }
+.player-bar button:hover { background: rgba(255,255,255,.15) }
+.player-bar input[type=range] { flex: 1; appearance: none; height: 5px; border-radius: 99px; background: linear-gradient(90deg, #fff var(--p, 0%), rgba(255,255,255,.3) var(--p, 0%)); cursor: pointer }
+.player-bar input[type=range]::-webkit-slider-thumb { appearance: none; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.2) }
+.player-bar input[type=range]::-moz-range-thumb { width: 13px; height: 13px; border: 0; border-radius: 50%; background: #fff }
+.player-time { font-size: 12px; opacity: .85; white-space: nowrap }
+.head-clip:fullscreen { border-radius: 0; aspect-ratio: auto }
+.head-clip:fullscreen video { object-fit: contain }
+@media (max-width: 520px) { .player-time { display: none } }
+
+/* ---- 3D tilt on project cards (useTilt in motion.tsx) ---- */
+.card a { position: relative; transform-style: preserve-3d; will-change: transform }
+.card.tilting a { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); transition: transform .1s linear, box-shadow .35s, border-color .35s; box-shadow: 0 28px 50px -26px rgba(29,36,48,.5) }
+.card a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.45), transparent 55%); opacity: 0; transition: opacity .3s; mix-blend-mode: soft-light }
+.card.tilting a::after { opacity: 1 }
+@media (prefers-reduced-motion: reduce) { .card.tilting a { transform: none } }

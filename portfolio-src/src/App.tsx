@@ -3,6 +3,7 @@ import { href, readEdit, useRoute, writeEdit } from './lib'
 import { EditCtx, LightboxProvider } from './ui'
 import { Contact, Home, Journey, NotFound, ProjectPage, Publications, Work } from './pages'
 import { byId } from './data/projects'
+import { useTilt } from './motion'
 
 const NAV = [
   ['home', 'Home'],
@@ -24,6 +25,7 @@ function ScrollBar() {
 
 export default function App() {
   const route = useRoute()
+  useTilt()
   const [edit, setEdit] = useState(readEdit)
   const [menu, setMenu] = useState(false)
 

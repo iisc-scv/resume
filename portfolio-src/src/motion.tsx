@@ -191,3 +191,34 @@ export function Marquee({ items }: { items: string[] }) {
     </div>
   )
 }
+
+/* ======================================================================
+   3D tilt — cards lean toward the pointer with a soft glare.
+   One delegated listener for the whole app; pointer devices only.
+   ====================================================================== */
+export function useTilt(selector = '.card') {
+  const reduced = useReducedMotion()
+  useEffect(() => {
+    if (reduced || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+    let cur: HTMLElement | null = null
+    const reset = (el: HTMLElement) => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); el.classList.remove('tilting') }
+    const move = (e: PointerEvent) => {
+      const el = (e.target as Element | null)?.closest?.(selector) as HTMLElement | null
+      if (cur && cur !== el) { reset(cur); cur = null }
+      if (!el) return
+      cur = el
+      const r = el.getBoundingClientRect()
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height
+      el.classList.add('tilting')
+      el.style.setProperty('--rx', `${((0.5 - y) * 7).toFixed(2)}deg`)
+      el.style.setProperty('--ry', `${((x - 0.5) * 9).toFixed(2)}deg`)
+      el.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`)
+      el.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`)
+    }
+    const leave = () => { if (cur) { reset(cur); cur = null } }
+    document.addEventListener('pointermove', move, { passive: true })
+    document.addEventListener('pointerleave', leave)
+    window.addEventListener('blur', leave)
+    return () => { document.removeEventListener('pointermove', move); document.removeEventListener('pointerleave', leave); window.removeEventListener('blur', leave) }
+  }, [reduced, selector])
+}

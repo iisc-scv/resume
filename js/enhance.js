@@ -141,13 +141,22 @@
 
   /* 7. Cursor spotlight on cards (pointer devices only) */
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced) {
-    $$('.about-card, .research-card, .archive-project').forEach(card => {
-      card.classList.add('spot');
+    $$('.about-card, .research-card, .archive-project, .play-callout').forEach(card => {
+      const tilt = !card.matches('.about-card');
+      card.classList.add(card.matches('.play-callout') ? 'tilt' : 'spot');
+      if (tilt) card.classList.add('tilt');
       card.addEventListener('pointermove', e => {
         const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
         card.style.setProperty('--mx', `${e.clientX - r.left}px`);
         card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        if (tilt) {
+          card.classList.add('tilting');
+          card.style.setProperty('--rx', `${((0.5 - y) * 5).toFixed(2)}deg`);
+          card.style.setProperty('--ry', `${((x - 0.5) * 7).toFixed(2)}deg`);
+        }
       });
+      card.addEventListener('pointerleave', () => card.classList.remove('tilting'));
     });
 
     /* gentle parallax tilt on the portrait */

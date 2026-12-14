@@ -264,6 +264,7 @@ export function GuardConsole() {
    ====================================================================== */
 const Gantry3D = lazy(() => import('./gantry3d'))
 const Turntable3D = lazy(() => import('./turntable3d'))
+const SlamSim3D = lazy(() => import('./slamsim3d'))
 export function Heritage() {
   const box = useRef<HTMLDivElement>(null)
   const [near, setNear] = useState(false)
@@ -291,4 +292,17 @@ export function Gantry() {
       {near ? <Suspense fallback={<div className="loading" style={{ height: 520 }}>Loading the 3D scanner…</div>}><Gantry3D /></Suspense> : <div className="loading" style={{ height: 520 }}>3D scanner</div>}
     </div>
   )
+}
+
+/** the playable robot sandbox, loaded only when it is about to scroll into view */
+export function RobotSandbox() {
+  const box = useRef<HTMLDivElement>(null)
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    const el = box.current; if (!el) return
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect() } }, { rootMargin: '500px' })
+    io.observe(el); return () => io.disconnect()
+  }, [])
+  const ph = <div className="loading sim-loading">Loading the robot sandbox…</div>
+  return <div ref={box}>{near ? <Suspense fallback={ph}><SlamSim3D /></Suspense> : ph}</div>
 }
