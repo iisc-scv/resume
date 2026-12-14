@@ -2,7 +2,7 @@
 
 A research portfolio built as an exhibition rather than a CV. It covers adaptive sensing for visual SLAM, surgical video, plant phenotyping, robotics prototypes and earlier creative work. Every number, figure, video and photo comes from the applicant’s CV, public repositories or public website. Nothing is a stock photo or generated image.
 
-**Not deployed.** Nothing here has been published to GitHub Pages, and the existing site at `iisc-scv.github.io/resume/` has not been changed.
+Published at **https://iisc-scv.github.io/resume/** (built output at the repository root; the previous homepage is kept as `classic.html`).
 
 ---
 
@@ -28,7 +28,7 @@ npm run preview    # serves dist/ at http://localhost:4173 to check the producti
 | Colours, fonts, spacing | the tokens at the top of `src/styles.css` |
 | Images | `public/media/` (record every new file in `src/data/assetManifest.json` and `ASSET_MANIFEST.md`) |
 
-**Editing mode.** Add `?edit` to the URL (for example `http://localhost:5173/?edit`), or tick *Editing mode* in the footer. Yellow notes then show:
+**Editing mode.** Add `?edit` to the URL (for example `http://localhost:5173/?edit`). Once on, an *Editing mode* checkbox appears in the footer to turn it off; it stays hidden from visitors. Yellow notes then show:
 - every applicant-authored field that is still empty (`null`), such as *Question*, *My role* and *Relevance to Media Lab groups*;
 - the media each project still needs;
 - the claims you should confirm.

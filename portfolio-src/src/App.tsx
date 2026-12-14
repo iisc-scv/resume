@@ -82,7 +82,7 @@ export default function App() {
               {NAV.map(([k, l]) => <a key={k} href={href(k)}>{l}</a>)}
               <a href="Subhash_Chandra_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
               <a href="classic.html">Previous site</a>
-              <label className="edit-toggle"><input type="checkbox" checked={edit} onChange={(e) => { setEdit(e.target.checked); writeEdit(e.target.checked) }} /> Editing mode</label>
+              {edit && <label className="edit-toggle"><input type="checkbox" checked={edit} onChange={(e) => { setEdit(e.target.checked); writeEdit(e.target.checked) }} /> Editing mode</label>}
             </div>
           </div>
         </footer>

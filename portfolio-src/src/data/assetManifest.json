@@ -471,5 +471,16 @@
   "source_url": "https://iisc-scv.github.io/resume/document/DBMS_Individual_Project.pdf",
   "permission": "self-published by applicant (own site) \u2014 applicant to confirm reuse",
   "note": "crop of report page 3"
+ },
+ {
+  "file": "media/og-card.jpg",
+  "project": "about",
+  "alt": "Subhash Chandra \u2014 research portfolio home page",
+  "source_url": "screenshot of this site's home page",
+  "local_source": "generated from the built site",
+  "width": 1200,
+  "height": 630,
+  "permission": "applicant's own site and portrait",
+  "note": "link-preview image (Open Graph); not shown on the page"
  }
 ]
