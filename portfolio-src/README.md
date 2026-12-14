@@ -2,7 +2,7 @@
 
 A research portfolio built as an exhibition rather than a CV. It covers adaptive sensing for visual SLAM, surgical video, plant phenotyping, robotics prototypes and earlier creative work. Every number, figure, video and photo comes from the applicant’s CV, public repositories or public website. Nothing is a stock photo or generated image.
 
-Published at **https://iisc-scv.github.io/resume/** (built output at the repository root; the previous homepage is kept as `classic.html`).
+Published at **https://iisc-scv.github.io/resume/mit/** (built output in `mit/`). The main academic site stays at https://iisc-scv.github.io/resume/ and links here with an *MIT Portfolio* button.
 
 ---
 
@@ -39,17 +39,17 @@ On the public site these notes are hidden, and empty narrative sections do not r
 
 ## 3. Publish (this folder lives inside the `iisc-scv/resume` repository as `portfolio-src/`)
 
-GitHub Pages serves the repository root at `https://iisc-scv.github.io/resume/`. This folder holds the editable source; the built site sits at the root.
+GitHub Pages serves the repository root at `https://iisc-scv.github.io/resume/` (the main academic site). This folder holds the editable source of the MIT portfolio; the built copy sits in `mit/`, served at `https://iisc-scv.github.io/resume/mit/`.
 
 ```bash
 cd portfolio-src
 npm install          # first time only
-npm run publish-root # builds, then copies dist/ to the repository root
+npm run publish-root # builds, then copies dist/ to ../mit/
 cd ..
 git add -A && git commit -m "Update portfolio" && git push
 ```
 
-`publish-root` replaces only what this site owns (`index.html`, `assets/`, `media/`, `data/`, the CV PDF). Everything else in the repository — `document/`, `img/`, `classic.html` (the previous homepage), `gallary.html`, `Game/`, `file/` — is left as it was, so old links keep working.
+`publish-root` replaces only `mit/`. Everything else in the repository — the main site (`index.html`, `css/`, `js/`, `img/`), `document/`, `gallary.html`, `Game/`, `file/` — is left as it was, so old links keep working.
 
 ## 4. Project structure
 

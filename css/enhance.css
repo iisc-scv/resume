@@ -1,0 +1,117 @@
+/* Interactive layer for the main site (pairs with js/enhance.js). */
+
+/* ---- MIT Portfolio button, top right ---- */
+.nav-mit {
+  order: 3;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 16px; border-radius: 999px;
+  background: var(--accent); color: #fff; text-decoration: none;
+  font-size: 13px; font-weight: 650; letter-spacing: .2px; white-space: nowrap;
+  box-shadow: 0 2px 10px #841b2d33;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.nav-mit span { transition: transform .2s ease; }
+.nav-mit:hover { background: #6d1525; transform: translateY(-1px); box-shadow: 0 6px 18px #841b2d40; color: #fff; }
+.nav-mit:hover span { transform: translate(2px, -2px); }
+.navigation .brand { order: 0; }
+.navigation .nav-links { order: 2; margin-left: auto; }
+@media (max-width: 1000px) {
+  .nav-mit { order: 1; margin-left: auto; padding: 8px 13px; }
+  .navigation .menu-toggle { order: 2; }
+  .navigation .nav-links { order: 3; margin-left: 0; }
+}
+@media (max-width: 420px) {
+  .navigation .brand span { display: none; }
+  .nav-mit { font-size: 12px; padding: 7px 11px; }
+}
+@media print { .nav-mit, .mit-link { display: none; } }
+
+/* header gains a soft shadow once the page scrolls */
+.site-header { transition: box-shadow .25s ease; }
+.site-header.scrolled { box-shadow: 0 6px 24px #3a2a1a14; }
+
+/* hero link to the MIT portfolio */
+.social-links a.mit-link { border-style: dashed; font-weight: 600; }
+.social-links a.mit-link:hover { border-style: solid; }
+
+/* ---- Portrait in the arch frame ---- */
+.profile-circle { overflow: hidden; padding: 0; transition: transform .25s ease-out; will-change: transform; }
+.profile-circle img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; border-radius: inherit; }
+@media (max-width: 650px) {
+  .profile-circle { width: 132px; height: 156px; border-radius: 66px 66px 8px 8px; }
+}
+
+/* ---- "Currently exploring" rotator ---- */
+.hero-rotator { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 4px 0 16px; font-size: 15px; min-height: 1.7em; }
+.rot-label { font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); font-weight: 650; }
+.rot-word {
+  color: var(--accent); font-weight: 600;
+  border-bottom: 1px dashed #841b2d66;
+  transition: opacity .3s ease, transform .3s ease;
+}
+.rot-word.out { opacity: 0; transform: translateY(-6px); }
+
+/* ---- Reading progress + back to top ---- */
+.progress-bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60;
+  background: linear-gradient(90deg, var(--accent), #c0633f);
+  transform-origin: 0 50%; transform: scaleX(0); pointer-events: none;
+}
+.to-top {
+  position: fixed; right: 22px; bottom: 22px; z-index: 50;
+  width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid #841b2d40; background: #fdfaf4ee; color: var(--accent);
+  font-size: 20px; cursor: pointer; box-shadow: 0 6px 20px #3a2a1a22;
+  opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease, background .2s ease;
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { background: var(--accent); color: #fff; }
+@media print { .progress-bar, .to-top { display: none; } }
+
+/* ---- Project filter chips ---- */
+.filter-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+.chip {
+  font: inherit; font-size: 13px; cursor: pointer;
+  padding: 7px 14px; border-radius: 999px;
+  border: 1px solid #841b2d33; background: #fffdf8cc; color: var(--ink);
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .15s ease;
+}
+.chip span { color: var(--muted); font-size: 12px; margin-left: 4px; }
+.chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+.chip[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.chip[aria-pressed="true"] span { color: #ffffffcc; }
+.filter-status { font-size: 13px; color: var(--muted); min-height: 1.4em; margin: 4px 0 0; }
+.archive-project[hidden] { display: none !important; }
+.archive-project.pop { animation: pop .35s ease both; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+@media print { .filter-chips, .filter-status { display: none; } }
+
+/* ---- Reveal on scroll (only when JS + motion are available) ---- */
+.enhance-motion .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease var(--d, 0ms), transform .6s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms); }
+.enhance-motion .reveal.in { opacity: 1; transform: none; }
+@media print { .enhance-motion .reveal { opacity: 1 !important; transform: none !important; } }
+
+/* ---- Cursor spotlight + lift on cards ---- */
+.spot { position: relative; isolation: isolate; transition: transform .25s ease, box-shadow .25s ease, opacity .6s ease var(--d, 0ms); }
+.spot::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), #841b2d14, transparent 65%);
+  opacity: 0; transition: opacity .3s ease;
+}
+.spot:hover::before { opacity: 1; }
+.enhance-motion .spot.in:hover, .spot:not(.reveal):hover { transform: translateY(-3px); box-shadow: 0 12px 30px #3a2a1a1c; }
+
+/* small phones: keep brand, MIT button and Menu on one row */
+.hero-rotator, .rot-word { text-align: left; }
+@media (max-width: 420px) {
+  .navigation { gap: 8px; }
+  .navigation .brand { font-size: 18px; }
+  .navigation .menu-toggle { padding: 7px 10px; }
+}
+@media (max-width: 420px) {
+  .navigation .brand { font-size: 17px; }
+  .nav-mit span { display: none; }
+  .nav-mit { padding: 7px 12px; }
+  .navigation .menu-toggle { font-size: 13px; padding: 6px 9px; }
+}

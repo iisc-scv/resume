@@ -740,8 +740,8 @@ export const mentors = [
 export const interests = ['Cricket', 'Soft music', 'Writing poetry', 'Cooking new dishes', 'Time in nature']
 
 export const earlierSites = [
-  { label: 'Previous homepage (2020 – 2025)', url: 'classic.html' },
-  { label: 'Gallery', url: 'gallary.html' },
+  { label: 'Main academic site', url: '../' },
+  { label: 'Gallery', url: '../gallary.html' },
   { label: 'Web development portfolio', url: 'https://subhashchandra001.github.io/subhash-chandra/index3.html' },
   { label: 'NLP research page', url: 'https://subhashchandra001.github.io/subhash-chandra/NLP.html' },
 ]
