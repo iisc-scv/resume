@@ -146,3 +146,33 @@
 .play-frame { grid-column: 1 / -1; margin: 6px -12px -6px; border-radius: 12px; overflow: hidden; background: #161c27; }
 .play-frame iframe { display: block; width: 100%; height: 900px; border: 0; background: #161c27; }
 @media (max-width: 800px) { .play-callout { grid-template-columns: 1fr; } .play-frame { margin-inline: -8px; } .play-frame iframe { height: 1500px; } }
+
+.play-tabs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.play-tabs button { font: inherit; font-size: 14px; cursor: pointer; padding: 9px 16px; border-radius: 10px; border: 1px solid #2f3a4b; background: #ffffff08; color: #ece8df; transition: background .2s, border-color .2s, transform .2s; }
+.play-tabs button span { color: #a3aab6; font-size: 12px; margin-right: 4px; }
+.play-tabs button:hover { border-color: #7fd1a0; transform: translateY(-1px); }
+.play-tabs button[aria-selected="true"] { background: #ece8df; color: #161c27; border-color: #ece8df; }
+.play-tabs button[aria-selected="true"] span { color: #841b2d; }
+
+/* ---- living 3D name ---- */
+.hero .name-3d::after { transform: translate(var(--ax, 11px), var(--ay, 9px)); }
+.hero .name-3d .nl { display: inline-block; transition: transform .25s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+.hero .name-3d .nl.drop { animation: nameDrop .7s cubic-bezier(.2,.9,.25,1.2) both; }
+@keyframes nameDrop { from { opacity: 0; transform: translateY(-28px) rotateX(70deg); } to { opacity: 1; transform: none; } }
+
+/* ---- timeline rails ---- */
+.has-rail { position: relative; }
+@media (min-width: 900px) {
+  .has-rail::before, .has-rail::after { content: ''; position: absolute; left: -26px; top: var(--rail-top, 0); width: 2px; height: var(--rail-h, 0); border-radius: 2px; }
+  .has-rail::before { background: #841b2d1f; }
+  .has-rail::after { background: linear-gradient(#841b2d, #c0633f); transform-origin: top; transform: scaleY(var(--rail, 0)); box-shadow: 0 0 10px #841b2d55; }
+  .has-rail > .record { position: relative; }
+  .has-rail > .record::before { content: ''; position: absolute; left: -31px; top: 30px; width: 12px; height: 12px; border-radius: 50%; background: #fdfaf4; border: 2px solid #841b2d55; transition: background .35s, border-color .35s, box-shadow .35s, transform .35s; }
+  .has-rail > .record.lit::before { background: #841b2d; border-color: #841b2d; box-shadow: 0 0 0 5px #841b2d22; transform: scale(1.15); }
+  .has-rail .record .date { transition: color .35s, transform .35s; }
+  .has-rail .record.lit .date { transform: translateX(4px); }
+}
+
+/* ---- magnetic buttons ---- */
+.magnet { transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .2s, background .2s, color .2s, border-color .2s !important; }
+@media (prefers-reduced-motion: reduce) { .hero .name-3d .nl.drop { animation: none; } }

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, type RefObject } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { useAutoplay, useJSON, useReducedMotion, useTicker, useWidth } from './lib'
 import { AutoPill } from './charts'
 
@@ -265,6 +265,8 @@ export function GuardConsole() {
 const Gantry3D = lazy(() => import('./gantry3d'))
 const Turntable3D = lazy(() => import('./turntable3d'))
 const SlamSim3D = lazy(() => import('./slamsim3d'))
+const TourPlanner = lazy(() => import('./tourplanner'))
+const Reactive2D = lazy(() => import('./reactive2d'))
 export function Heritage() {
   const box = useRef<HTMLDivElement>(null)
   const [near, setNear] = useState(false)
@@ -305,4 +307,51 @@ export function RobotSandbox() {
   }, [])
   const ph = <div className="loading sim-loading">Loading the robot sandbox…</div>
   return <div ref={box}>{near ? <Suspense fallback={ph}><SlamSim3D /></Suspense> : ph}</div>
+}
+
+/** lazy wrapper shared by the playable demos */
+function Near({ label, h, children }: { label: string; h: number; children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null)
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    const el = box.current; if (!el) return
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect() } }, { rootMargin: '500px' })
+    io.observe(el); return () => io.disconnect()
+  }, [])
+  const ph = <div className="loading sim-loading" style={{ height: h }}>{label}</div>
+  return <div ref={box}>{near ? <Suspense fallback={ph}>{children}</Suspense> : ph}</div>
+}
+export const PlannerExhibit = () => <Near label="Loading the tour planner…" h={560}><TourPlanner /></Near>
+export const ReactiveExhibit = () => <Near label="Loading the reactive robot…" h={520}><Reactive2D /></Near>
+
+/** home-page playground: three playable demos behind tabs (only one runs at a time) */
+const GAMES = [
+  { k: 'drive', tab: 'Drive a robot', title: 'Drive the robot. Watch its vision fail.', lede: 'Race over the bumps and the camera blurs, visual SLAM loses track and the map turns red. Then hand control to an adaptive autopilot that senses the shaking and changes how the robot moves and sees.', project: 'adaptive-slam' },
+  { k: 'plan', tab: 'Plan a tour', title: 'Give the tour-guide robot a harder building.', lede: 'Draw walls and drop in visitors. Watch A* search for a route, the robot drive and narrate, wait politely for people, and replan when you block the way. Switch to Dijkstra to see why the heuristic matters.', project: 'smart-tourbot' },
+  { k: 'map', tab: 'Map a room', title: 'A robot that reacts, and maps as it goes.', lede: 'Six behaviours compete in priority order while a laser builds an occupancy-grid map. Drop boxes in its way, or hold the arrow keys and take over.', project: 'reactive-turtlebot' },
+] as const
+export function Playground() {
+  const [k, setK] = useState<(typeof GAMES)[number]['k']>('drive')
+  const g = GAMES.find((x) => x.k === k)!
+  return (
+    <div className="playground">
+      <div className="pg-tabs" role="tablist" aria-label="Playable demos">
+        {GAMES.map((x, i) => (
+          <button key={x.k} role="tab" aria-selected={k === x.k} onClick={() => setK(x.k)}>
+            <span className="mono">0{i + 1}</span>{x.tab}
+          </button>
+        ))}
+      </div>
+      <div className="sandbox-head" key={k}>
+        <h2 className="sec">{g.title}</h2>
+        <p className="dim sandbox-lede">{g.lede}</p>
+      </div>
+      <div role="tabpanel">
+        {k === 'drive' && <RobotSandbox />}
+        {k === 'plan' && <PlannerExhibit />}
+        {k === 'map' && <ReactiveExhibit />}
+      </div>
+      <p className="sandbox-more"><a href={`#/work/${g.project}`}>See the real project behind this →</a></p>
+    </div>
+  )
 }

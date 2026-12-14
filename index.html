@@ -143,17 +143,22 @@
    <aside aria-labelledby="play-title" class="container play-callout">
     <div class="play-text">
      <p class="eyebrow">INTERACTIVE · PLAY IT HERE</p>
-     <h2 id="play-title">Drive my research robot in 3D</h2>
+     <h2 id="play-title">Play with my research robots</h2>
      <p>
-      Steer with the arrow keys or the joystick. Race over the bumps and the camera blurs, visual SLAM loses track and the map turns red. Then hand control to the adaptive autopilot, which senses the shaking and changes how the robot moves and sees.
+      Three small playable versions of my projects. Drive a robot until its camera blur breaks visual SLAM, then let an adaptive autopilot take over. Give a tour-guide robot a maze to plan through with A*. Or watch a reactive robot map a room while you throw boxes in its way.
      </p>
     </div>
     <a class="play-go" href="mit/">
      Full research portfolio
      <span aria-hidden="true">→</span>
     </a>
+    <div aria-label="Playable demos" class="play-tabs" role="tablist">
+     <button aria-selected="true" data-demo="drive" role="tab" type="button"><span>01</span> Drive a robot</button>
+     <button aria-selected="false" data-demo="plan" role="tab" type="button"><span>02</span> Plan a tour (A*)</button>
+     <button aria-selected="false" data-demo="map" role="tab" type="button"><span>03</span> Map a room</button>
+    </div>
     <div class="play-frame">
-     <iframe allow="fullscreen" height="900" loading="lazy" src="mit/sandbox.html" title="Robot sandbox: drive a robot in 3D and watch visual SLAM lose track"></iframe>
+     <iframe allow="fullscreen" height="900" loading="lazy" src="mit/sandbox.html" title="Playable research demo"></iframe>
     </div>
    </aside>
    <section class="container section" id="about">

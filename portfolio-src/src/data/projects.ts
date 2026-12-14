@@ -38,7 +38,7 @@ export interface Project {
   media?: Media[]
   videos?: Video[]
   links: LinkRef[]
-  exhibit?: 'slam' | 'smoke' | 'gantry' | 'guard' | 'turntable'
+  exhibit?: 'slam' | 'smoke' | 'gantry' | 'guard' | 'turntable' | 'planner' | 'reactive'
   relevance: { cameraCulture: string | null; signalKinetics: string | null; multisensory: string | null }
   missingMedia?: string[]
   confirm?: string[] // claims the applicant should confirm
@@ -237,6 +237,7 @@ export const projects: Project[] = [
   },
   {
     id: 'smart-tourbot',
+    exhibit: 'planner',
     glyph: '12 tours\n0 collisions',
     title: 'SMART-TourBot: autonomous indoor tour-guide robot',
     short: 'A hybrid deliberative–reactive TurtleBot 2 that guides visitors and narrates each stop.',
@@ -457,6 +458,7 @@ export const projects: Project[] = [
   },
   {
     id: 'reactive-turtlebot',
+    exhibit: 'reactive',
     glyph: 'halt › escape\n› avoid',
     title: 'Reactive TurtleBot with mapping',
     short: 'Prioritised reactive behaviours with simultaneous occupancy-grid mapping in Gazebo.',

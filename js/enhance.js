@@ -171,7 +171,94 @@
     }
   }
 
-  /* 8. Size the embedded robot sandbox to its content */
+  /* 9. Living 3D name: the extrusion follows the cursor like a light, nearby letters lift */
+  const name = $('.hero .name-3d');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (name && !reduced) {
+    const text = name.textContent.trim();
+    name.setAttribute('aria-label', text);
+    name.textContent = '';
+    const letters = [...text].map(ch => {
+      const sp = el('span', 'nl', ch === ' ' ? ' ' : ch);
+      sp.setAttribute('aria-hidden', 'true');
+      name.append(sp);
+      return sp;
+    });
+    // entrance: letters drop in one by one
+    letters.forEach((sp, i) => { sp.style.animationDelay = `${i * 45}ms`; sp.classList.add('drop'); });
+    const shadow = (dx, dy) => {
+      const layers = [];
+      for (let i = 1; i <= 6; i++) layers.push(`${(dx * i).toFixed(2)}px ${(dy * i).toFixed(2)}px 0 ${i < 3 ? '#64231e' : i < 5 ? '#59231d' : '#4d241d'}`);
+      layers.push(`${(dx * 8).toFixed(1)}px ${(dy * 10).toFixed(1)}px 3px #50311d30`, `${(dx * 12).toFixed(1)}px ${(dy * 16).toFixed(1)}px 14px #50311d28`);
+      return layers.join(',');
+    };
+    let tx = 1, ty = 1, cx = 1, cy = 1, mx = -1e4, my = -1e4, raf = 0;
+    const tick = () => {
+      cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
+      name.style.textShadow = shadow(cx, cy);
+      name.style.setProperty('--ax', `${(cx * 11).toFixed(1)}px`); name.style.setProperty('--ay', `${(cy * 9).toFixed(1)}px`);
+      letters.forEach(sp => {
+        const r = sp.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - mx, r.top + r.height / 2 - my);
+        const k = Math.max(0, 1 - d / 140);
+        sp.style.transform = k ? `translateY(${(-k * 10).toFixed(1)}px) rotate(${((r.left + r.width / 2 - mx) / 140 * k * 8).toFixed(1)}deg)` : '';
+      });
+      raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.01 || mx > -1e3 ? requestAnimationFrame(tick) : 0;
+    };
+    const hero = $('.hero');
+    if (finePointer && hero) {
+      hero.addEventListener('pointermove', e => {
+        const r = name.getBoundingClientRect();
+        const dx = (r.left + r.width / 2 - e.clientX) / window.innerWidth, dy = (r.top + r.height / 2 - e.clientY) / window.innerHeight;
+        tx = Math.max(-1.4, Math.min(1.4, dx * 3)); ty = Math.max(-1.4, Math.min(1.4, dy * 3));
+        mx = e.clientX; my = e.clientY;
+        if (!raf) raf = requestAnimationFrame(tick);
+      });
+      hero.addEventListener('pointerleave', () => { tx = 1; ty = 1; mx = -1e4; my = -1e4; if (!raf) raf = requestAnimationFrame(tick); });
+    }
+  }
+
+  /* 10. Timeline rails for Experience and Education: fill as you scroll, light each entry */
+  const rails = ['#experience', '#education > .container'].map(sel => $(sel)).filter(Boolean);
+  if (rails.length) {
+    rails.forEach(sec => sec.classList.add('has-rail'));
+    const entries = $$('#experience > .record, #education > .container > .record');
+    const onRail = () => {
+      const mid = window.innerHeight * 0.6;
+      rails.forEach(sec => {
+        const items = $$(':scope > .record', sec);
+        if (!items.length) return;
+        const top = items[0].getBoundingClientRect().top, bottom = items[items.length - 1].getBoundingClientRect().bottom;
+        const p = Math.max(0, Math.min(1, (mid - top) / Math.max(1, bottom - top)));
+        sec.style.setProperty('--rail', p.toFixed(3));
+        sec.style.setProperty('--rail-top', `${items[0].offsetTop}px`);
+        sec.style.setProperty('--rail-h', `${items[items.length - 1].offsetTop + items[items.length - 1].offsetHeight - items[0].offsetTop}px`);
+      });
+      entries.forEach(e => e.classList.toggle('lit', e.getBoundingClientRect().top < mid));
+    };
+    window.addEventListener('scroll', onRail, { passive: true });
+    window.addEventListener('resize', onRail);
+    onRail();
+  }
+
+  /* 11. Magnetic buttons */
+  if (finePointer && !reduced) {
+    $$('.social-links a, .nav-mit, .play-go, .button, .chip').forEach(b => {
+      b.classList.add('magnet');
+      b.addEventListener('pointermove', e => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1)}px, ${((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1)}px)`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+    });
+  }
+
+  /* 8. Demo tabs + size the embedded sandbox to its content */
+  $$('.play-tabs [role=tab]').forEach(tab => tab.addEventListener('click', () => {
+    $$('.play-tabs [role=tab]').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+    const f = $('.play-frame iframe');
+    const demo = tab.dataset.demo;
+    if (f) f.src = 'mit/sandbox.html' + (demo === 'drive' ? '' : `?demo=${demo}`);
+  }));
   const frame = $('.play-frame iframe');
   if (frame) {
     window.addEventListener('message', e => {

@@ -5,7 +5,7 @@ import { href, nav, useReducedMotion, useVisible } from './lib'
 import { EditOnly, Figure, LinkList, Narrative, Reveal, StatusBadge, VideoFacade, useEdit, useLightbox } from './ui'
 import { CountUp, Marquee, Motif, Slideshow } from './motion'
 import { Calibration, Coefficients, ControllerMatrix, EarlyWarning, FrontEndReplay, IntervalChart, RocExplorer } from './charts'
-import { Gantry, GuardConsole, Heritage, RobotSandbox, SignalHero } from './exhibits'
+import { Gantry, GuardConsole, Heritage, PlannerExhibit, Playground, ReactiveExhibit, RobotSandbox, SignalHero } from './exhibits'
 import SmokeLab from './smoke'
 import Constellation from './constellation'
 import Story from './story'
@@ -102,13 +102,8 @@ export function Home() {
 
       <section className="lab-band sandbox-sec">
         <div className="wrap">
-          <div className="sandbox-head">
-            <p className="kicker light">Play with the idea · 60 seconds</p>
-            <h2 className="sec">Drive the robot. Watch its vision fail.</h2>
-            <p className="dim sandbox-lede">Shaking blurs the camera, blur erases the features visual SLAM depends on, and the map falls apart. Drive the course yourself, then hand the wheel to an adaptive controller that senses the shaking and changes how the robot moves and sees.</p>
-          </div>
-          <RobotSandbox />
-          <p className="sandbox-more"><a href={href('work', 'adaptive-slam')}>See the real experiment and its measured data →</a></p>
+          <p className="kicker light">Lab playground · play with the ideas</p>
+          <Playground />
         </div>
       </section>
 
@@ -437,6 +432,8 @@ export function ProjectPage({ id }: { id: string }) {
       {p.exhibit === 'smoke' && <section className="wrap exhibit-light"><h2 className="sec">Restoration utility, with its uncertainty</h2><IntervalChart /><EditOnly title="Paired-image slider:">Disabled until authorised real before/after surgical frames are supplied.</EditOnly></section>}
       {p.exhibit === 'gantry' && <section className="wrap exhibit-light"><h2 className="sec">How the proposed scanner would move</h2><Gantry /><EditOnly title="3D viewer:">Hidden until an authorised GLB/GLTF/PLY reconstruction is supplied.</EditOnly></section>}
       {p.exhibit === 'turntable' && <section className="wrap exhibit-light"><h2 className="sec">How an object becomes a 3D digital twin</h2><Heritage /></section>}
+      {p.exhibit === 'planner' && <section className="lab-band exhibit"><div className="wrap"><h2 className="sec">Plan a tour: A* live</h2><p className="dim ex-lede">Draw walls, drop in visitors and watch the robot search, drive, wait and replan.</p><PlannerExhibit /></div></section>}
+      {p.exhibit === 'reactive' && <section className="lab-band exhibit"><div className="wrap"><h2 className="sec">Behaviours in priority order, mapping as it goes</h2><p className="dim ex-lede">Drop boxes in its way or take over with the keyboard, and watch which behaviour wins.</p><ReactiveExhibit /></div></section>}
       {p.exhibit === 'guard' && <section className="lab-band exhibit"><div className="wrap"><h2 className="sec">Guard console: ten scenarios, five gates</h2><GuardConsole /></div></section>}
 
       {vids.length > (showVideoInHead ? 1 : 0) && (
