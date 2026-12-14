@@ -140,3 +140,9 @@
 .tilt { transform-style: preserve-3d; will-change: transform }
 .tilt.tilting { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px) !important; transition: transform .1s linear, box-shadow .3s !important; box-shadow: 0 26px 46px -26px #3a2a1a55 }
 .play-callout p { text-align: left; hyphens: manual }
+
+/* embedded sandbox */
+.play-callout { grid-template-columns: 1fr auto; }
+.play-frame { grid-column: 1 / -1; margin: 6px -12px -6px; border-radius: 12px; overflow: hidden; background: #161c27; }
+.play-frame iframe { display: block; width: 100%; height: 900px; border: 0; background: #161c27; }
+@media (max-width: 800px) { .play-callout { grid-template-columns: 1fr; } .play-frame { margin-inline: -8px; } .play-frame iframe { height: 1500px; } }

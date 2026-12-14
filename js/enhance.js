@@ -141,9 +141,9 @@
 
   /* 7. Cursor spotlight on cards (pointer devices only) */
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced) {
-    $$('.about-card, .research-card, .archive-project, .play-callout').forEach(card => {
+    $$('.about-card, .research-card, .archive-project').forEach(card => {
       const tilt = !card.matches('.about-card');
-      card.classList.add(card.matches('.play-callout') ? 'tilt' : 'spot');
+      card.classList.add('spot');
       if (tilt) card.classList.add('tilt');
       card.addEventListener('pointermove', e => {
         const r = card.getBoundingClientRect();
@@ -169,5 +169,15 @@
       });
       portrait.addEventListener('pointerleave', () => { portrait.style.transform = ''; });
     }
+  }
+
+  /* 8. Size the embedded robot sandbox to its content */
+  const frame = $('.play-frame iframe');
+  if (frame) {
+    window.addEventListener('message', e => {
+      if (e.source !== frame.contentWindow || e.data?.type !== 'robot-sandbox-height') return;
+      const h = Number(e.data.h);
+      if (h > 200 && h < 4000) frame.style.height = `${h}px`;
+    });
   }
 })();
